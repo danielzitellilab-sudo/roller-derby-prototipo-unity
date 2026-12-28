@@ -1,0 +1,22 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+
+# IDE and local tooling
+.vs/
+.claude/settings.local.json
+
+# Build outputs and signing keys
+*.apk
+*.aab
+*.keystore
+*.jks
