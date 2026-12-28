@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "PowerShell(dotnet build *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "mcp__unityMCP__read_console",
+      "mcp__unityMCP__refresh_unity",
+      "mcp__unityMCP__run_tests",
+      "mcp__unityMCP__get_test_job",
+      "mcp__unityMCP__find_gameobjects",
+      "mcp__unityMCP__manage_tools"
+    ],
+    "ask": [
+      "Edit(/Assets/**/*.unity)",
+      "Edit(/Assets/**/*.prefab)",
+      "Edit(/ProjectSettings/**)",
+      "Edit(/Packages/manifest.json)",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(gh pr create *)",
+      "PowerShell(gh pr create *)",
+      "mcp__unityMCP__batch_execute",
+      "mcp__unityMCP__manage_asset",
+      "mcp__unityMCP__manage_packages",
+      "mcp__unityMCP__manage_scene",
+      "mcp__unityMCP__manage_prefabs",
+      "mcp__unityMCP__manage_gameobject",
+      "mcp__unityMCP__execute_menu_item",
+      "mcp__unityMCP__execute_code",
+      "mcp__unityMCP__delete_script"
+    ],
+    "deny": [
+      "Edit(/**/*.meta)",
+      "Edit(/Library/**)",
+      "Edit(/Temp/**)"
+    ]
+  }
+}
