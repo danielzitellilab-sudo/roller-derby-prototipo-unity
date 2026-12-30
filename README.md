@@ -8,7 +8,7 @@ Prototipo de un juego 2D de roller derby para Android, hecho con Unity 6 y C#. C
 
 Controlás a la **jammer** de tu equipo. Cada vez que atravesás a las bloqueadoras rivales, de atrás hacia adelante, sumás un pase. Gana el equipo con más pases al terminar el minuto.
 
-- **Stamina:** acelerar y chocar cansa. Si te quedás sin stamina, quedás fuera de acción hasta recuperarte.
+- **Stamina:** los choques con rivales la gastan y patinar sin chocar la recupera. Si se acaba, quedás fuera de acción hasta recuperarte.
 - **Gestos:** algunos choques abren un desafío de dibujo. Si lo completás, atravesás el pack; si fallás, recibís un golpe.
 - **Pivot:** una vez por partido podés pasarle el rol de jammer a tu Pivot, si está cerca.
 
