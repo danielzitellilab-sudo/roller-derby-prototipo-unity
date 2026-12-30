@@ -1,8 +1,6 @@
-# Roller Derby: prototipo en Unity 6
+# Roller Derby: juego 2D en Unity 6
 
-Prototipo de un juego 2D de roller derby para Android, hecho con Unity 6 y C#. Combina partidos arcade de un minuto con gestión de plantel y un modo liga.
-
-> **Estado: en prueba.** Los sistemas principales están armados, pero el balance, el arte y el sonido son provisorios. Todavía no hay una versión publicada.
+Juego de roller derby para Android, hecho con Unity 6 y C#. Combina partidos arcade de un minuto con gestión de plantel, una liga por temporadas y progreso guardado.
 
 ## Cómo se juega
 
@@ -32,7 +30,7 @@ Controlás a la **jammer** de tu equipo. Cada vez que atravesás a las bloqueado
 
 ## Tecnologías
 
-Unity 6 (6000.0.66f2), C#, uGUI, Physics2D, Unity IAP 5.4.4 y Unity Test Framework (NUnit).
+Unity 6 (6000.0.66f2), C#, uGUI, Physics2D, Unity IAP 5.4.4 y Unity Test Framework (NUnit). Desarrollado con Claude Code como asistente de programación.
 
 ## Cómo abrirlo
 
@@ -60,8 +58,6 @@ Todo el código está en `Assets/RollerDerby/`:
 | `Resources/RollerDerbyDatabase.json` | Equipos y jugadoras |
 | `Tests/EditMode` | Tests de la liga |
 
-El historial de cambios está en los archivos `CHANGELOG_V*_ES.md`.
-
 ## Editar el catálogo
 
 En `RollerDerbyDatabase.json`, los equipos están en `teams` y las jugadoras en `players`. Cada jugadora apunta a su equipo con `teamId`. Los `id` tienen que ser únicos y no conviene cambiarlos, porque el perfil guardado los usa.
@@ -70,12 +66,9 @@ En `RollerDerbyDatabase.json`, los equipos están en `teams` y las jugadoras en 
 
 Hay 17 tests sobre las reglas de la liga. Se corren desde `Window > General > Test Runner > EditMode`.
 
-## Pendiente
+## Estado
 
-- Reemplazar el arte provisorio y agregar música y efectos.
-- Ajustar el balance de partidos, economía y resultados simulados.
-- Sumar tests del partido, que hoy no tiene.
-- Antes de publicar: crear los productos en Google Play y validar las compras en un servidor.
+El juego está en desarrollo y todavía no se publicó. Lo próximo es el arte y el sonido definitivos, el ajuste del balance y la validación de compras en un servidor.
 
 ---
 
