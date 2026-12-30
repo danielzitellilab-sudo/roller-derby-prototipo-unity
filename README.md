@@ -1,109 +1,82 @@
-# Roller Derby 2D — Proyecto Unity v29
+# Roller Derby: prototipo en Unity 6
 
-Proyecto de roller derby 2D para Unity 6.0.66f2. Esta versión agrega el flujo de inicio, menú principal, gestión de plantel, tienda, economía y una base de datos editable, manteniendo la escena de carrera existente como escena del partido.
+Prototipo de un juego 2D de roller derby para Android, hecho con Unity 6 y C#. Combina partidos arcade de un minuto con gestión de plantel y un modo liga.
 
-## Abrir y ejecutar
+> **Estado: en prueba.** Los sistemas principales están armados, pero el balance, el arte y el sonido son provisorios. Todavía no hay una versión publicada.
 
-1. Abrí la carpeta `RollerDerbyUnityPrototype` desde Unity Hub con **Unity 6000.0.66f2**.
-2. Esperá a que Unity Package Manager resuelva las dependencias, incluida `com.unity.purchasing` 5.4.4.
-3. En `File > Build Profiles` / `Build Settings`, confirmá que las escenas estén en este orden: `Boot`, `MainMenu`, `RollerDerbyDemo`. El proyecto ya las registra así.
-4. Ejecutá desde `Boot`. La pantalla muestra el progreso de carga y pasa al menú.
+## Cómo se juega
 
-Las escenas `Boot` y `MainMenu` tienen sus controladores serializados; el Canvas, los paneles, las tarjetas y los botones se construyen al iniciar mediante `MenuUIFactory`. Los paneles de opciones, prepartido, equipo y tienda son overlays de `MainMenu`, no escenas separadas. `RollerDerbyDemo` es la escena de carrera original.
+Controlás a la **jammer** de tu equipo. Cada vez que atravesás a las bloqueadoras rivales, de atrás hacia adelante, sumás un pase. Gana el equipo con más pases al terminar el minuto.
 
-También se conserva el menú del editor `Tools > Roller Derby > Create Startup and Menu Scenes` para regenerar las escenas de inicio y actualizar Build Settings. `Tools > Roller Derby > Create Demo Scene` sigue disponible para recrear la escena de prueba original.
+- **Stamina:** acelerar y chocar cansa. Si te quedás sin stamina, quedás fuera de acción hasta recuperarte.
+- **Gestos:** algunos choques abren un desafío de dibujo. Si lo completás, atravesás el pack; si fallás, recibís un golpe.
+- **Pivot:** una vez por partido podés pasarle el rol de jammer a tu Pivot, si está cerca.
 
-## Flujo de escenas
+### Controles
 
-- **Boot:** inicializa el perfil persistente, carga la base de datos JSON y muestra una barra de progreso real de `LoadSceneAsync`.
-- **MainMenu:** opciones de sonido/música, panel previo al partido, ver equipo y store.
-- **Prepartido:** muestra los dos equipos separados, sus cinco tarjetas, nombres, roles, stats individuales y promedio del equipo. Permite volver o cargar la carrera.
-- **Ver equipo:** presenta las cinco titulares y la reserva; se puede elegir el puesto a reemplazar, incorporar una reservista y mejorar fuerza, velocidad, agilidad o stamina con ruedas.
-- **Store:** permite abrir sobres con ruedas del juego y ofrece paquetes de ruedas de Google Play.
-- **RollerDerbyDemo:** carrera existente con el plantel elegido. Al terminar aparece el panel de resultado; al volver al menú se restaura `Time.timeScale`.
+| Acción | Teclado | Móvil |
+|---|---|---|
+| Moverse a lo ancho de la pista | `W` / `S` o flechas arriba / abajo | Joystick |
+| Acelerar | `Espacio` o flecha derecha | Botón |
+| Frenar | `Shift` izquierdo o flecha izquierda | Botón |
+| Pasar el rol a la Pivot | `Tab` | Botón |
 
-## Base de datos editable
+## Qué incluye
 
-Archivo: `Assets/RollerDerby/Resources/RollerDerbyDatabase.json`.
+- **Partido:** pista continua por bloques reciclados, contactos con Physics2D, IA de las bloqueadoras y de la jammer rival, HUD y minimapa.
+- **Plantel:** 15 jugadoras propias con titulares, reserva y mejoras de fuerza, velocidad, agilidad y stamina.
+- **Catálogo:** 50 equipos rivales y 250 jugadoras, definidos en un archivo JSON editable.
+- **Liga:** 8 equipos, 7 fechas, tabla de posiciones, simulación de los demás partidos y premios.
+- **Economía:** moneda del juego (ruedas), sobres y tienda con Unity IAP.
+- **Perfil:** progreso guardado localmente.
 
-La estructura es plana e independiente:
+## Tecnologías
 
-- `teams[]`: entidades `DerbyTeamData` con `id`, `name`, `city`, `logoText`, `primaryColor`, `secondaryColor` y `description`.
-- `players[]`: entidades `DerbyPlayerData` con `id`, `displayName`, `teamId`, `preferredRole`, `archetype`, `jerseyNumber`, `rosterOrder`, `portraitSeed`, `cardArtKey` y `stats` (`SkaterStats`).
+Unity 6 (6000.0.66f2), C#, uGUI, Physics2D, Unity IAP 5.4.4 y Unity Test Framework (NUnit).
 
-Contenido inicial:
+## Cómo abrirlo
 
-- **50 equipos rivales**, con **5 jugadoras cada uno**: 250 jugadoras rivales.
-- **1 equipo propio** (`HOME_CLUB`) con **15 jugadoras propias**.
-- **265 jugadoras en total** y 51 definiciones de equipo contando el equipo propio.
-- `OWN001` a `OWN005` forman la alineación inicial. `OWN006` a `OWN015` son las diez jugadoras propias que pueden salir en sobres.
-- En cada equipo rival, `rosterOrder` 0 es jammer, 1–3 son bloqueadoras y 4 es pivot.
+1. Cloná el repositorio:
 
-El `teamId` de cada jugadora referencia un `teams[].id`. Para transferir una jugadora a otro club, cambiá su `teamId` y ajustá su `rosterOrder` si corresponde. No es necesario mover la entrada de la jugadora dentro de otro objeto de equipo: la lista `players[]` siempre permanece separada.
+   ```bash
+   git clone https://github.com/danielzitellilab-sudo/roller-derby-prototipo-unity.git
+   ```
 
-**Importante al editar:** mantené únicos los `id` de equipos y jugadoras, y asegurate de que cada `teamId` exista. No renombres IDs que ya estén guardados en el perfil salvo que migres también el guardado.
+2. Abrí la carpeta desde Unity Hub con **Unity 6000.0.66f2** y esperá a que se instalen los paquetes.
+3. Abrí `Assets/RollerDerby/Scenes/Boot.unity` y presioná Play.
 
-El perfil del jugador se guarda aparte en `Application.persistentDataPath/roller_derby_profile.json`. Ahí quedan ruedas, propiedad de jugadoras, titulares, reserva, mejoras, preferencias de audio y transacciones IAP procesadas. Por eso, cambiar el JSON de catálogo no reinicia automáticamente el progreso existente.
+El recorrido es `Boot` (carga) → `MainMenu` (menú, plantel, tienda y liga) → `RollerDerbyDemo` (partido).
 
-## Tarjetas, stats y mejoras
+## Estructura
 
-Las tarjetas generan retratos estilizados en runtime a partir de `portraitSeed` y el color del equipo. Los logos de equipo se representan inicialmente como una insignia con `logoText` y los colores del equipo; todavía no son 265 ilustraciones PNG ni escudos dibujados a mano. `cardArtKey` queda disponible como identificador de arte para una futura sustitución por sprites finales.
+Todo el código está en `Assets/RollerDerby/`:
 
-Los valores de `stats` no son solamente decorativos: `RollerDerbyBootstrap` toma los cinco perfiles del plantel seleccionado y entrega sus `SkaterStats` reales a los skaters que participan de la carrera. Velocidad máxima/crucero, aceleración, frenado, dirección, profundidad, fuerza, balance, masa, resistencia al retroceso, stamina, recuperación y habilidad de gesto afectan los sistemas de movimiento y contacto existentes.
+| Carpeta | Contenido |
+|---|---|
+| `Scripts/World`, `Skaters`, `AI`, `Core`, `Input`, `UI` | Partido: pista, física, IA, reglas, controles y HUD |
+| `Scripts/League` | Liga. `Core` tiene las reglas en C# puro, sin dependencias de Unity |
+| `Scripts/Menu` | Pantalla de carga, menú y tarjetas de jugadoras |
+| `Scripts/Meta` | Perfil, economía, catálogo, compras y audio |
+| `Resources/RollerDerbyDatabase.json` | Equipos y jugadoras |
+| `Tests/EditMode` | Tests de la liga |
 
-Los promedios de equipo se calculan con las cinco titulares y sus mejoras activas. Mejoras disponibles:
+El historial de cambios está en los archivos `CHANGELOG_V*_ES.md`.
 
-- **Fuerza:** incrementa fuerza y balance.
-- **Velocidad:** incrementa velocidad máxima y crucero.
-- **Agilidad:** incrementa velocidad de profundidad y aceleración de dirección.
-- **Stamina:** incrementa stamina máxima.
+## Editar el catálogo
 
-El costo comienza en 75 ruedas y aumenta 40 por nivel; el límite es nivel 10 por atributo y jugadora.
+En `RollerDerbyDatabase.json`, los equipos están en `teams` y las jugadoras en `players`. Cada jugadora apunta a su equipo con `teamId`. Los `id` tienen que ser únicos y no conviene cambiarlos, porque el perfil guardado los usa.
 
-## Economía inicial
+## Tests
 
-- El perfil nuevo empieza con **500 ruedas**.
-- Ganar un partido otorga **150 ruedas**. Empate o derrota no otorgan recompensa.
-- Un sobre cuesta **120 ruedas**.
-- Mientras queden jugadoras propias sin desbloquear, un sobre tiene 42% de probabilidad de entregar una jugadora y 58% de entregar entre 35 y 110 ruedas. Las jugadoras obtenidas van directamente a la reserva. Cuando se consiguen las diez, los sobres entregan recursos.
+Hay 17 tests sobre las reglas de la liga. Se corren desde `Window > General > Test Runner > EditMode`.
 
-Los precios, recompensas y probabilidades están centralizados en `RollerDerbyGameRuntime` para poder balancearlos después.
+## Pendiente
 
-## Opciones de sonido y música
+- Reemplazar el arte provisorio y agregar música y efectos.
+- Ajustar el balance de partidos, economía y resultados simulados.
+- Sumar tests del partido, que hoy no tiene.
+- Antes de publicar: crear los productos en Google Play y validar las compras en un servidor.
 
-Las preferencias se guardan y se aplican a dos canales separados (`RollerDerbyAudioManager`). El proyecto que recibí no contenía clips de música ni efectos de audio, así que los toggles y el mute están preparados, pero no habrá sonido audible hasta agregar clips y conectarlos con `PlayMusic` / `PlaySfx`.
+---
 
-## Google Play Billing / Unity IAP
-
-Se agregó `com.unity.purchasing` 5.4.4 y un servicio nativo para Android. Los IDs definidos en `GooglePlayIapService` son consumibles:
-
-- `rollerderby_wheels_500` → 500 ruedas.
-- `rollerderby_wheels_1500` → 1500 ruedas.
-- `rollerderby_wheels_4000` → 4000 ruedas.
-
-Para habilitarlos:
-
-1. Creá esos tres productos con los mismos IDs en Google Play Console y configurálos como consumibles, con sus precios reales.
-2. En Unity, activá In-App Purchasing y configurá el proyecto/clave de licencia de Google Play donde corresponda.
-3. Subí una build a una pista de prueba interna y probá desde una instalación descargada de Google Play. El Editor muestra un mensaje indicando que las compras reales sólo funcionan en Android.
-
-Los botones muestran la cantidad de ruedas; Google Play presenta el precio localizado en su hoja de compra. Los IDs deben coincidir exactamente con Google Play Console.
-
-**Límite de producción:** esta implementación de prototipo persiste las ruedas y los IDs de transacción en el almacenamiento local. Antes de publicar para usuarios reales, hay que añadir verificación remota de recibos y persistencia de compras consumibles en un backend/cuenta en la nube. El guardado local por sí solo no permite recuperar con seguridad las ruedas compradas tras reinstalar o cambiar de dispositivo.
-
-## Qué se preservó de la carrera
-
-No se modificaron los controladores de pista modular, reciclado de bloques, IA del pack, IA de jammer rival, física de skaters ni sincronización/proyección del minimapa. Los cambios sobre los scripts existentes se limitan a:
-
-- `RollerDerbyBootstrap`: inyecta nombre y `SkaterStats` de las cinco jugadoras del JSON.
-- `JammerPassTracker`: registra el resultado y la recompensa al terminar.
-- `RollerDerbyHUD`: añade el panel final y el botón para volver al menú; el código existente de minimapa se conserva.
-- `RollerDerbySceneBuilder`: agrega el comando para crear/regenerar Boot y MainMenu, conservando la creación de Demo.
-
-## Controles de carrera
-
-Se conservan los controles existentes del prototipo: `W/S` o flechas arriba/abajo para profundidad, `Space` o flecha derecha para acelerar, `Left Shift` o flecha izquierda para frenar, `G` para gesto y `Tab` para transferir la jammer. En móvil se mantienen joystick y botones táctiles.
-
-## Validación de esta entrega
-
-Se verificaron estáticamente el JSON (51 equipos, 265 jugadoras, IDs únicos y referencias `teamId` válidas), los GUIDs y referencias de escenas, los 29 archivos C# por balance léxico de llaves/paréntesis/corchetes y la integridad estructural de los ZIP. No se ejecutó Unity Editor, compilación ni Play Mode en este entorno; por eso la resolución final de paquetes y la prueba visual/funcional deben hacerse al abrir el proyecto en Unity.
+Desarrollado por [Daniel Zitelli](https://github.com/danielzitellilab-sudo).

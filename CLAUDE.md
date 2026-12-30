@@ -21,7 +21,7 @@ Flujo de escenas: `Boot` → `MainMenu` → `RollerDerbyDemo` (el partido) → `
 
 ## Fuentes de verdad
 
-Código > `Assets/RollerDerby/CHANGELOG_V*_ES.md` más reciente > `README.md`. El `README.md` de la raíz describe la v29 y tiene partes viejas: dice que el menú se construye en runtime, pero desde la v32 está serializado.
+Código > `Assets/RollerDerby/CHANGELOG_V*_ES.md` más reciente > `README.md`. El `README.md` de la raíz es una presentación general del proyecto.
 
 - Menú y liga: serializados en escenas y prefabs.
 - HUD y objetos del partido: creados por código al iniciar la escena.
